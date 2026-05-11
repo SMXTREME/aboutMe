@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Shubham Maloo — CA Articleship & Developer</title>
+        <meta
+            name="description"
+            content="Shubham Maloo — CA Articleship trainee at KKC & Associates and Node.js developer."
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            :root {
+                --ink: #0a0908;
+                --paper: #f5f0e8;
+                --paper-2: #ede8df;
+                --gold: #c8a84b;
+                --gold-dim: #8a6f2e;
+                --code: #1a6b3a;
+                --code-bg: #e8f4ed;
+                --rule: #d4cec3;
+                --muted: #6b6560;
+                --col-ca: #1e3a5f;
+                --col-dev: #1a6b3a;
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                font-family: 'DM Sans', sans-serif;
+                background: var(--paper);
+                color: var(--ink);
+                overflow-x: hidden;
+            }
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                z-index: 100;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 1.2rem 3rem;
+                background: var(--paper);
+                border-bottom: 1px solid var(--rule);
+            }
+            .nav-brand {
+                font-family: 'Fraunces', serif;
+                font-weight: 900;
+                font-size: 1.1rem;
+                letter-spacing: -0.02em;
+                color: var(--ink);
+                text-decoration: none;
+            }
+            .nav-brand span {
+                color: var(--gold);
+            }
+            .nav-links {
+                display: flex;
+                gap: 2rem;
+                list-style: none;
+            }
+            .nav-links a {
+                font-size: 0.85rem;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--muted);
+                text-decoration: none;
+                transition: color 0.2s;
+            }
+            .nav-links a:hover {
+                color: var(--ink);
+            }
+            .nav-cta {
+                font-size: 0.85rem;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: var(--paper);
+                background: var(--ink);
+                padding: 0.5rem 1.2rem;
+                text-decoration: none;
+                transition: background 0.2s;
+            }
+            .nav-cta:hover {
+                background: var(--gold);
+            }
+            .hero {
+                min-height: 100vh;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                padding-top: 4rem;
+            }
+            .hero-left {
+                background: var(--col-ca);
+                color: var(--paper);
+                padding: 5rem 4rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                position: relative;
+                overflow: hidden;
+            }
+            .hero-left::before {
+                content: '§§';
+                position: absolute;
+                bottom: -2rem;
+                left: -1rem;
+                font-family: 'Fraunces', serif;
+                font-size: 20rem;
+                font-weight: 900;
+                color: rgba(255, 255, 255, 0.03);
+                line-height: 1;
+                pointer-events: none;
+            }
+            .hero-right {
+                background: var(--ink);
+                color: var(--paper);
+                padding: 5rem 4rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                position: relative;
+                overflow: hidden;
+            }
+            .hero-right::before {
+                content: '{ }';
+                position: absolute;
+                bottom: -3rem;
+                right: -2rem;
+                font-family: 'DM Mono', monospace;
+                font-size: 18rem;
+                font-weight: 500;
+                color: rgba(255, 255, 255, 0.03);
+                line-height: 1;
+                pointer-events: none;
+            }
+            .hero-label {
+                font-size: 0.75rem;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                opacity: 0.5;
+                margin-bottom: 1.5rem;
+                font-family: 'DM Mono', monospace;
+            }
+            .hero-name {
+                font-family: 'Fraunces', serif;
+                font-weight: 900;
+                font-size: clamp(2.8rem, 5vw, 4.5rem);
+                line-height: 1;
+                margin-bottom: 1rem;
+                letter-spacing: -0.03em;
+            }
+            .hero-left .hero-name em {
+                font-style: italic;
+                font-weight: 400;
+                color: var(--gold);
+            }
+            .hero-right .hero-name em {
+                font-style: italic;
+                font-weight: 400;
+                color: rgba(255, 255, 255, 0.35);
+            }
+            .hero-role {
+                font-size: 1rem;
+                opacity: 0.7;
+                margin-bottom: 2.5rem;
+                font-weight: 300;
+                line-height: 1.6;
+                max-width: 30ch;
+            }
+            .hero-stat {
+                display: flex;
+                gap: 2.5rem;
+                flex-wrap: wrap;
+                margin-bottom: 3rem;
+            }
+            .stat-item {
+                border-top: 1px solid rgba(255, 255, 255, 0.2);
+                padding-top: 1rem;
+                min-width: 80px;
+            }
+            .stat-num {
+                font-family: 'Fraunces', serif;
+                font-size: 2rem;
+                font-weight: 700;
+                line-height: 1;
+                margin-bottom: 0.25rem;
+            }
+            .hero-left .stat-num {
+                color: var(--gold);
+            }
+            .hero-right .stat-num {
+                color: rgba(255, 255, 255, 0.85);
+            }
+            .stat-label {
+                font-size: 0.68rem;
+                opacity: 0.45;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+            }
+            .hero-tag {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-family: 'DM Mono', monospace;
+                font-size: 0.8rem;
+                opacity: 0.5;
+            }
+            .hero-tag::before {
+                content: '//';
+            }
+            .about-split {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                border-top: 1px solid var(--rule);
+            }
+            .about-col {
+                padding: 4rem;
+                position: relative;
+            }
+            .about-col:first-child {
+                border-right: 1px solid var(--rule);
+            }
+            .about-col-label {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.7rem;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                color: var(--muted);
+                margin-bottom: 2rem;
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+            }
+            .about-col-label::before {
+                content: '';
+                display: block;
+                width: 2rem;
+                height: 1px;
+                background: currentColor;
+            }
+            .about-col h2 {
+                font-family: 'Fraunces', serif;
+                font-weight: 700;
+                font-size: 1.8rem;
+                line-height: 1.2;
+                margin-bottom: 1.5rem;
+                letter-spacing: -0.02em;
+            }
+            .about-col p {
+                font-size: 0.95rem;
+                line-height: 1.8;
+                color: var(--muted);
+                margin-bottom: 1rem;
+            }
+            .ca-accent {
+                color: var(--col-ca);
+                font-weight: 500;
+            }
+            .dev-accent {
+                color: var(--col-dev);
+                font-weight: 500;
+            }
+            .section {
+                padding: 5rem 4rem;
+                border-top: 1px solid var(--rule);
+            }
+            .section-header {
+                display: flex;
+                align-items: baseline;
+                gap: 1.5rem;
+                margin-bottom: 3.5rem;
+            }
+            .section-num {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.75rem;
+                color: var(--muted);
+                letter-spacing: 0.1em;
+            }
+            .section-title {
+                font-family: 'Fraunces', serif;
+                font-weight: 700;
+                font-size: 2rem;
+                letter-spacing: -0.03em;
+            }
+            .exp-card {
+                display: grid;
+                grid-template-columns: 200px 1fr;
+                gap: 2rem;
+                padding: 2rem 0;
+                border-bottom: 1px solid var(--rule);
+            }
+            .exp-card:last-child {
+                border-bottom: none;
+            }
+            .exp-date {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.75rem;
+                color: var(--muted);
+                margin-bottom: 0.5rem;
+            }
+            .exp-co {
+                font-size: 0.8rem;
+                font-weight: 500;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                color: var(--gold-dim);
+            }
+            .exp-main h3 {
+                font-family: 'Fraunces', serif;
+                font-weight: 700;
+                font-size: 1.2rem;
+                margin-bottom: 0.5rem;
+                letter-spacing: -0.01em;
+            }
+            .exp-main p {
+                font-size: 0.9rem;
+                line-height: 1.7;
+                color: var(--muted);
+            }
+            .exp-tag {
+                display: inline-block;
+                font-family: 'DM Mono', monospace;
+                font-size: 0.7rem;
+                background: var(--code-bg);
+                color: var(--col-dev);
+                padding: 0.2rem 0.6rem;
+                margin-top: 0.75rem;
+                margin-right: 0.4rem;
+            }
+            .edu-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0;
+            }
+            .edu-card {
+                padding: 1.8rem 1.5rem;
+                border-right: 1px solid var(--rule);
+                border-bottom: 1px solid var(--rule);
+            }
+            .edu-card:nth-child(3n) {
+                border-right: none;
+            }
+            .edu-card:nth-last-child(-n + 3) {
+                border-bottom: none;
+            }
+            .edu-year {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.7rem;
+                color: var(--muted);
+                margin-bottom: 0.6rem;
+            }
+            .edu-name {
+                font-family: 'Fraunces', serif;
+                font-weight: 700;
+                font-size: 1rem;
+                margin-bottom: 0.5rem;
+                line-height: 1.3;
+            }
+            .edu-score {
+                font-size: 1.6rem;
+                font-weight: 700;
+                font-family: 'Fraunces', serif;
+                color: var(--col-ca);
+                line-height: 1;
+                margin-bottom: 0.25rem;
+            }
+            .edu-score.distinction {
+                color: var(--gold-dim);
+            }
+            .edu-detail {
+                font-size: 0.8rem;
+                color: var(--muted);
+                line-height: 1.5;
+            }
+            .skills-split {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0;
+                border-top: 1px solid var(--rule);
+            }
+            .skill-col {
+                padding: 4rem;
+                border-right: 1px solid var(--rule);
+            }
+            .skill-col:last-child {
+                border-right: none;
+            }
+            .skill-col-head {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                margin-bottom: 2rem;
+            }
+            .skill-icon {
+                width: 36px;
+                height: 36px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1rem;
+            }
+            .skill-icon.ca {
+                background: var(--col-ca);
+                color: var(--paper);
+            }
+            .skill-icon.dev {
+                background: var(--ink);
+                color: var(--paper);
+            }
+            .skill-col-head h3 {
+                font-family: 'Fraunces', serif;
+                font-weight: 700;
+                font-size: 1.1rem;
+            }
+            .skill-pills {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            .pill {
+                font-size: 0.78rem;
+                padding: 0.35rem 0.8rem;
+                border: 1px solid var(--rule);
+                color: var(--muted);
+                transition: all 0.2s;
+                cursor: default;
+            }
+            .pill.ca:hover {
+                background: var(--col-ca);
+                border-color: var(--col-ca);
+                color: var(--paper);
+            }
+            .pill.dev:hover {
+                background: var(--col-dev);
+                border-color: var(--col-dev);
+                color: var(--paper);
+            }
+            .ach-list {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1px;
+                background: var(--rule);
+            }
+            .ach-item {
+                background: var(--paper);
+                padding: 2rem;
+                display: flex;
+                align-items: flex-start;
+                gap: 1.25rem;
+            }
+            .ach-num {
+                font-family: 'Fraunces', serif;
+                font-weight: 900;
+                font-size: 2.5rem;
+                color: var(--gold);
+                line-height: 1;
+                flex-shrink: 0;
+                opacity: 0.35;
+            }
+            .ach-text {
+                font-size: 0.9rem;
+                line-height: 1.6;
+                color: var(--muted);
+                padding-top: 0.3rem;
+            }
+            .ach-text strong {
+                color: var(--ink);
+                display: block;
+                margin-bottom: 0.25rem;
+                font-size: 0.95rem;
+            }
+            .hobby-strip {
+                display: flex;
+                border-top: 1px solid var(--rule);
+            }
+            .hobby-item {
+                flex: 1;
+                padding: 2.5rem 2rem;
+                border-right: 1px solid var(--rule);
+                text-align: center;
+                transition: background 0.2s;
+            }
+            .hobby-item:last-child {
+                border-right: none;
+            }
+            .hobby-item:hover {
+                background: var(--paper-2);
+            }
+            .hobby-icon {
+                font-size: 1.5rem;
+                margin-bottom: 0.75rem;
+                color: var(--muted);
+            }
+            .hobby-name {
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                color: var(--muted);
+            }
+            footer {
+                background: var(--ink);
+                color: var(--paper);
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+            .footer-left {
+                padding: 4rem;
+                border-right: 1px solid rgba(255, 255, 255, 0.08);
+            }
+            .footer-left h2 {
+                font-family: 'Fraunces', serif;
+                font-weight: 900;
+                font-size: 2rem;
+                margin-bottom: 0.5rem;
+                letter-spacing: -0.03em;
+            }
+            .footer-left p {
+                font-size: 0.9rem;
+                opacity: 0.5;
+                margin-bottom: 2rem;
+            }
+            .contact-line {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                font-size: 0.9rem;
+                margin-bottom: 0.75rem;
+                opacity: 0.7;
+            }
+            .contact-line i {
+                opacity: 0.5;
+                width: 16px;
+            }
+            .footer-right {
+                padding: 4rem;
+            }
+            .footer-right .mono-label {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.75rem;
+                opacity: 0.3;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+                margin-bottom: 1.5rem;
+            }
+            .social-row {
+                display: flex;
+                gap: 1rem;
+                margin-bottom: 2.5rem;
+            }
+            .social-btn {
+                width: 44px;
+                height: 44px;
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: rgba(255, 255, 255, 0.5);
+                text-decoration: none;
+                font-size: 1rem;
+                transition: all 0.2s;
+            }
+            .social-btn:hover {
+                background: var(--gold);
+                color: var(--ink);
+                border-color: var(--gold);
+            }
+            .footer-nav {
+                display: flex;
+                gap: 1.5rem;
+            }
+            .footer-nav a {
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                color: rgba(255, 255, 255, 0.4);
+                text-decoration: none;
+                transition: color 0.2s;
+            }
+            .footer-nav a:hover {
+                color: var(--paper);
+            }
+            .copyright {
+                font-size: 0.75rem;
+                opacity: 0.25;
+                margin-top: 1.5rem;
+                font-family: 'DM Mono', monospace;
+            }
+            .reveal {
+                opacity: 0;
+                transform: translateY(24px);
+                transition:
+                    opacity 0.7s ease,
+                    transform 0.7s ease;
+            }
+            .reveal.in {
+                opacity: 1;
+                transform: none;
+            }
+            /* CROSSOVER SECTION */
+            .crossover {
+                background: var(--ink);
+                color: var(--paper);
+                border-top: 1px solid var(--rule);
+            }
+            .crossover-inner {
+                display: grid;
+                grid-template-columns: 1fr 2fr;
+            }
+            .crossover-label {
+                padding: 4rem;
+                border-right: 1px solid rgba(255, 255, 255, 0.08);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .crossover-label .x-eyebrow {
+                font-family: 'DM Mono', monospace;
+                font-size: 0.68rem;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                color: var(--gold);
+                margin-bottom: 1.2rem;
+                opacity: 0.7;
+            }
+            .crossover-label h2 {
+                font-family: 'Fraunces', serif;
+                font-weight: 700;
+                font-size: 1.8rem;
+                line-height: 1.15;
+                letter-spacing: -0.03em;
+                margin-bottom: 1rem;
+            }
+            .crossover-label h2 em {
+                font-style: italic;
+                font-weight: 400;
+                color: var(--gold);
+            }
+            .crossover-label p {
+                font-size: 0.85rem;
+                line-height: 1.7;
+                opacity: 0.45;
+            }
+            .crossover-cards {
+                padding: 4rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+            }
+            .x-card {
+                padding: 2rem 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+                display: grid;
+                grid-template-columns: auto 1fr;
+                gap: 1.5rem;
+                align-items: flex-start;
+            }
+            .x-card:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+            .x-icon {
+                width: 40px;
+                height: 40px;
+                flex-shrink: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                color: var(--gold);
+                font-size: 1rem;
+            }
+            .x-card h3 {
+                font-family: 'Fraunces', serif;
+                font-weight: 700;
+                font-size: 1rem;
+                margin-bottom: 0.4rem;
+                letter-spacing: -0.01em;
+            }
+            .x-card p {
+                font-size: 0.85rem;
+                line-height: 1.75;
+                opacity: 0.5;
+            }
+            .x-card p strong {
+                color: rgba(255, 255, 255, 0.75);
+                font-weight: 500;
+            }
+            @media (max-width: 900px) {
+                .crossover-inner {
+                    grid-template-columns: 1fr;
+                }
+                .crossover-label {
+                    border-right: none;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                    padding: 3rem 1.5rem;
+                }
+                .crossover-cards {
+                    padding: 2rem 1.5rem;
+                }
+            }
+            @media (max-width: 900px) {
+                .hero {
+                    grid-template-columns: 1fr;
+                }
+                .about-split {
+                    grid-template-columns: 1fr;
+                }
+                .about-col:first-child {
+                    border-right: none;
+                    border-bottom: 1px solid var(--rule);
+                }
+                .edu-grid {
+                    grid-template-columns: 1fr 1fr;
+                }
+                .edu-card:nth-child(3n) {
+                    border-right: 1px solid var(--rule);
+                }
+                .edu-card:nth-child(2n) {
+                    border-right: none;
+                }
+                .edu-card:nth-last-child(-n + 3) {
+                    border-bottom: 1px solid var(--rule);
+                }
+                .edu-card:nth-last-child(-n + 2):nth-child(2n) {
+                    border-bottom: none;
+                }
+                .skills-split {
+                    grid-template-columns: 1fr;
+                }
+                .skill-col {
+                    border-right: none;
+                    border-bottom: 1px solid var(--rule);
+                }
+                .ach-list {
+                    grid-template-columns: 1fr;
+                }
+                .hobby-strip {
+                    flex-wrap: wrap;
+                }
+                .hobby-item {
+                    flex: 0 0 50%;
+                    border-bottom: 1px solid var(--rule);
+                }
+                footer {
+                    grid-template-columns: 1fr;
+                }
+                .footer-left {
+                    border-right: none;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                }
+                nav {
+                    padding: 1rem 1.5rem;
+                }
+                .nav-links {
+                    display: none;
+                }
+                .section {
+                    padding: 3rem 1.5rem;
+                }
+                .hero-left,
+                .hero-right {
+                    padding: 4rem 2rem;
+                }
+                .about-col {
+                    padding: 3rem 2rem;
+                }
+                .skill-col {
+                    padding: 3rem 2rem;
+                }
+                .exp-card {
+                    grid-template-columns: 1fr;
+                }
+                .footer-left,
+                .footer-right {
+                    padding: 2.5rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <a href="about.html" class="nav-brand">SM<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+            </ul>
+            <a href="projects.html" class="nav-cta">Projects →</a>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-left">
+                <p class="hero-label">01 — Chartered Accountancy</p>
+                <h1 class="hero-name">Shubham<br /><em>Maloo</em></h1>
+                <p class="hero-role">
+                    CA Articleship Trainee at KKC & Associates LLP — statutory audit of banks and
+                    NBFCs.
+                </p>
+                <div class="hero-stat">
+                    <div class="stat-item">
+                        <div class="stat-num">CA</div>
+                        <div class="stat-label">Inter Cleared</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">71%</div>
+                        <div class="stat-label">CA Foundation</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">Big3</div>
+                        <div class="stat-label">Private Bank Audit</div>
+                    </div>
+                </div>
+                <span class="hero-tag">Banking &amp; Finance Sector</span>
+            </div>
+            <div class="hero-right">
+                <p class="hero-label">02 — Developer / SMXTREME</p>
+                <h1 class="hero-name">Code<br /><em>Builds.</em></h1>
+                <p class="hero-role">
+                    Node.js developer building full-stack web apps and tools in the gaps between
+                    audit fieldwork.
+                </p>
+                <div class="hero-stat">
+                    <div class="stat-item">
+                        <div class="stat-num">6+</div>
+                        <div class="stat-label">Projects Live</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">JS</div>
+                        <div class="stat-label">Primary Stack</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">SSR</div>
+                        <div class="stat-label">Express + EJS</div>
+                    </div>
+                </div>
+                <span class="hero-tag" style="color: rgba(255, 255, 255, 0.4)"
+                    >smxtremedev@gmail.com</span
+                >
+            </div>
+        </section>
+
+        <section id="about" class="about-split">
+            <div class="about-col reveal">
+                <p class="about-col-label">The CA Side</p>
+                <h2>Finance, Audit &amp; Numbers.</h2>
+                <p>
+                    Cleared <span class="ca-accent">CA Intermediate (both groups)</span> and now
+                    deep in articleship at KKC & Associates LLP — doing statutory audit of some of
+                    India's largest financial services entities, including the third largest private
+                    sector bank.
+                </p>
+                <p>
+                    Strong foundation in
+                    <span class="ca-accent"
+                        >accounting, taxation, costing and financial management</span
+                    >. Building expertise in Ind AS, RBI Master Directions, SA framework, and audit
+                    documentation that needs to hold up under NFRA scrutiny.
+                </p>
+                <p>
+                    The CA course taught a way of thinking — systematic, evidence-based, and
+                    unforgiving of gaps. That mindset bleeds into everything else.
+                </p>
+            </div>
+            <div class="about-col reveal" style="transition-delay: 0.15s">
+                <p class="about-col-label">The Dev Side</p>
+                <h2>Turning Ideas Into Running Code.</h2>
+                <p>
+                    The handle is <span class="dev-accent">SMXTREME</span>. The stack is Node.js,
+                    Express, EJS, MongoDB, Redis — built and shipped in whatever time the
+                    articleship leaves over.
+                </p>
+                <p>
+                    Started with a Snake game in vanilla JS. Now building anime streaming platforms,
+                    Discord RPG bots, expense trackers, and audit automation tools.
+                    <span class="dev-accent">Every project is a problem first</span>, a tech stack
+                    second.
+                </p>
+                <p>
+                    Coding isn't a career pivot — it's the other half of the brain that CA doesn't
+                    use. The analytical side of finance and the systematic side of programming share
+                    more DNA than you'd think.
+                </p>
+            </div>
+        </section>
+
+        <section id="experience" class="section">
+            <div class="section-header">
+                <span class="section-num">01</span>
+                <h2 class="section-title">Experience</h2>
+            </div>
+            <div class="exp-card reveal">
+                <div class="exp-meta">
+                    <p class="exp-date">Jul 2025 — Present</p>
+                    <p class="exp-co">KKC &amp; Associates LLP</p>
+                </div>
+                <div class="exp-main">
+                    <h3>Article (Articleship Trainee)</h3>
+                    <p>
+                        Statutory audit engagements across banking and financial services entities.
+                        Currently on the audit of the third largest private sector bank in India —
+                        working on journal voucher testing, NPA classification analysis, and audit
+                        documentation under SA 200–720.
+                    </p>
+                    <span class="exp-tag">Statutory Audit</span>
+                    <span class="exp-tag">Banking</span>
+                    <span class="exp-tag">NBFC</span>
+                    <span class="exp-tag">Ind AS</span>
+                    <span class="exp-tag">RBI Compliance</span>
+                </div>
+            </div>
+        </section>
+
+        <section
+            id="education"
+            class="section"
+            style="padding-left: 0; padding-right: 0; padding-bottom: 0"
+        >
+            <div style="padding: 0 4rem; margin-bottom: 2.5rem" class="section-header">
+                <span class="section-num">02</span>
+                <h2 class="section-title">Education</h2>
+            </div>
+            <div class="edu-grid reveal">
+                <div class="edu-card">
+                    <p class="edu-year">May 2025</p>
+                    <p class="edu-name">CA Intermediate — Group II</p>
+                    <p class="edu-score">177/300</p>
+                    <p class="edu-detail">Exemption in Costing &amp; FMSM carried forward</p>
+                </div>
+                <div class="edu-card">
+                    <p class="edu-year">January 2025</p>
+                    <p class="edu-name">CA Intermediate — Group I</p>
+                    <p class="edu-score">158/300</p>
+                    <p class="edu-detail">Exemption secured in Costing &amp; FMSM</p>
+                </div>
+                <div class="edu-card">
+                    <p class="edu-year">December 2023</p>
+                    <p class="edu-name">CA Foundation</p>
+                    <p class="edu-score distinction">285/400</p>
+                    <p class="edu-detail">Scored 94 in Mathematics · First attempt</p>
+                </div>
+                <div class="edu-card">
+                    <p class="edu-year">2023 — Present</p>
+                    <p class="edu-name">B.Com (T.Y.B.Com.)</p>
+                    <p class="edu-score" style="font-size: 1.1rem; color: var(--muted)">
+                        KC College
+                    </p>
+                    <p class="edu-detail">
+                        Churchgate, Mumbai · Accounting &amp; Finance · Third Year
+                    </p>
+                </div>
+                <div class="edu-card">
+                    <p class="edu-year">2022 – 23</p>
+                    <p class="edu-name">Higher Secondary (12th)</p>
+                    <p class="edu-score distinction">535/600</p>
+                    <p class="edu-detail">Bhavan's College · Commerce + Accountancy</p>
+                </div>
+                <div class="edu-card">
+                    <p class="edu-year">2020 – 21</p>
+                    <p class="edu-name">Secondary (10th Grade)</p>
+                    <p class="edu-score distinction">619/700</p>
+                    <p class="edu-detail">Cambridge School · Distinction in all subjects</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="skills-split">
+            <div class="skill-col reveal">
+                <div class="skill-col-head">
+                    <div class="skill-icon ca"><i class="fas fa-landmark"></i></div>
+                    <h3>Finance &amp; Audit</h3>
+                </div>
+                <div class="skill-pills">
+                    <span class="pill ca">Tally ERP 9</span>
+                    <span class="pill ca">MS Office Suite</span>
+                    <span class="pill ca">Power BI</span>
+                    <span class="pill ca">Zoho Books</span>
+                    <span class="pill ca">Ind AS</span>
+                    <span class="pill ca">SA Framework</span>
+                    <span class="pill ca">RBI Compliance</span>
+                    <span class="pill ca">NPA / ECL</span>
+                    <span class="pill ca">CARO 2020</span>
+                    <span class="pill ca">Analytical Thinking</span>
+                    <span class="pill ca">Attention to Detail</span>
+                    <span class="pill ca">Time Management</span>
+                </div>
+            </div>
+            <div class="skill-col reveal" style="transition-delay: 0.15s">
+                <div class="skill-col-head">
+                    <div class="skill-icon dev"><i class="fas fa-code"></i></div>
+                    <h3>Development</h3>
+                </div>
+                <div class="skill-pills">
+                    <span class="pill dev">Node.js</span>
+                    <span class="pill dev">Express.js</span>
+                    <span class="pill dev">EJS (SSR)</span>
+                    <span class="pill dev">JavaScript</span>
+                    <span class="pill dev">MongoDB</span>
+                    <span class="pill dev">Redis</span>
+                    <span class="pill dev">HTML &amp; CSS</span>
+                    <span class="pill dev">Java</span>
+                    <span class="pill dev">Git / GitHub</span>
+                    <span class="pill dev">REST APIs</span>
+                    <span class="pill dev">Discord.js</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="crossover">
+            <div class="crossover-inner">
+                <div class="crossover-label reveal">
+                    <p class="x-eyebrow">CA × Code</p>
+                    <h2>Where Both<br />Worlds <em>Meet.</em></h2>
+                    <p>
+                        Coding skills applied directly inside audit fieldwork — not side projects,
+                        actual work that ships inside the firm.
+                    </p>
+                </div>
+                <div class="crossover-cards reveal" style="transition-delay: 0.12s">
+                    <div class="x-card">
+                        <div class="x-icon"><i class="fas fa-calculator"></i></div>
+                        <div>
+                            <h3>Interest Recomputation — Automated</h3>
+                            <p>
+                                One of the more tedious audit procedures in a bank engagement is
+                                interest recomputation — manually verifying that interest charged on
+                                loan accounts matches what the system should have computed.
+                                Collaborated with a colleague to
+                                <strong>build an automation tool</strong> that ingests account-level
+                                data and recomputes interest figures programmatically, cutting what
+                                was hours of manual spreadsheet work down to a fraction of that. The
+                                output feeds directly into the working paper, audit-trail intact.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="x-card">
+                        <div class="x-icon"><i class="fas fa-chart-bar"></i></div>
+                        <div>
+                            <h3>Power BI</h3>
+                            <p>
+                                Proficient in <strong>Power BI</strong> for data visualisation and
+                                reporting — useful context to have when audit work involves large
+                                data populations and you want something cleaner than a pivot table.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="x-card">
+                        <div class="x-icon"><i class="fas fa-file-code"></i></div>
+                        <div>
+                            <h3>The Bigger Picture</h3>
+                            <p>
+                                Most CA students treat audit as a manual, checkbox-driven process.
+                                The coding background means
+                                <strong
+                                    >seeing the automation opportunity in every repetitive
+                                    procedure</strong
+                                >
+                                — and actually being able to build it. That's the edge.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section
+            id="achievements"
+            class="section"
+            style="padding-left: 0; padding-right: 0; padding-top: 0"
+        >
+            <div style="padding: 4rem 4rem 2.5rem" class="section-header">
+                <span class="section-num">03</span>
+                <h2 class="section-title">Achievements</h2>
+            </div>
+            <div class="ach-list reveal">
+                <div class="ach-item">
+                    <span class="ach-num">01</span>
+                    <p class="ach-text">
+                        <strong>CA Intermediate — Both Groups Cleared</strong>Cleared Group I in
+                        January 2025 and Group II in May 2025.
+                    </p>
+                </div>
+                <div class="ach-item">
+                    <span class="ach-num">02</span>
+                    <p class="ach-text">
+                        <strong>CA Foundation — First Attempt</strong>Cleared in December 2023 with
+                        71.25% distinction, scoring 94 in Mathematics.
+                    </p>
+                </div>
+                <div class="ach-item">
+                    <span class="ach-num">03</span>
+                    <p class="ach-text">
+                        <strong>State Level Ken-Ken Mathematics Competition</strong>Selected and
+                        participated at state level.
+                    </p>
+                </div>
+                <div class="ach-item">
+                    <span class="ach-num">04</span>
+                    <p class="ach-text">
+                        <strong>International Maths Olympiad — 3rd in School</strong>Secured 3rd
+                        position in school at the International Maths Olympiad.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="hobby-strip">
+            <div class="hobby-item">
+                <div class="hobby-icon"><i class="fas fa-headphones"></i></div>
+                <p class="hobby-name">Music</p>
+            </div>
+            <div class="hobby-item">
+                <div class="hobby-icon"><i class="fas fa-code"></i></div>
+                <p class="hobby-name">Web Dev</p>
+            </div>
+            <div class="hobby-item">
+                <div class="hobby-icon"><i class="fab fa-node-js"></i></div>
+                <p class="hobby-name">Node.js</p>
+            </div>
+            <div class="hobby-item">
+                <div class="hobby-icon"><i class="fab fa-java"></i></div>
+                <p class="hobby-name">Java</p>
+            </div>
+            <div class="hobby-item">
+                <div class="hobby-icon"><i class="fas fa-gamepad"></i></div>
+                <p class="hobby-name">Gaming</p>
+            </div>
+        </div>
+
+        <footer id="contact">
+            <div class="footer-left">
+                <h2>Let's Connect.</h2>
+                <p>CA articles + developer. Mumbai, India.</p>
+                <div class="contact-line">
+                    <i class="fas fa-envelope"></i> shubhammaloo0712@gmail.com
+                </div>
+                <div class="contact-line"><i class="fas fa-map-marker-alt"></i> Mumbai, India</div>
+            </div>
+            <div class="footer-right">
+                <p class="mono-label">Find me on</p>
+                <div class="social-row">
+                    <a
+                        href="https://www.linkedin.com/in/shubham-maloo-0029182ba"
+                        target="_blank"
+                        class="social-btn"
+                        title="LinkedIn"
+                        ><i class="fab fa-linkedin-in"></i
+                    ></a>
+                    <a
+                        href="https://github.com/SMXTREME"
+                        target="_blank"
+                        class="social-btn"
+                        title="GitHub"
+                        ><i class="fab fa-github"></i
+                    ></a>
+                    <a
+                        href="https://discordapp.com/users/716182133345091684"
+                        target="_blank"
+                        class="social-btn"
+                        title="Discord"
+                        ><i class="fab fa-discord"></i
+                    ></a>
+                    <a
+                        href="https://twitter.com/SMXTREMEDEV"
+                        target="_blank"
+                        class="social-btn"
+                        title="Twitter"
+                        ><i class="fab fa-twitter"></i
+                    ></a>
+                    <a href="mailto:shubhammaloo0712@gmail.com" class="social-btn" title="Email"
+                        ><i class="fas fa-envelope"></i
+                    ></a>
+                </div>
+                <div class="footer-nav">
+                    <a href="projects.html">Projects</a>
+                    <a href="#about">About</a>
+                    <a href="#experience">Experience</a>
+                </div>
+                <p class="copyright">© 2025 Shubham Maloo. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script>
+            document.querySelectorAll('.reveal').forEach((el) => {
+                const obs = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((e) => {
+                            if (e.isIntersecting) {
+                                e.target.classList.add('in');
+                                obs.unobserve(e.target);
+                            }
+                        });
+                    },
+                    { threshold: 0.08, rootMargin: '0px 0px -40px 0px' },
+                );
+                obs.observe(el);
+            });
+            document.querySelectorAll('a[href^="#"]').forEach((a) => {
+                a.addEventListener('click', (e) => {
+                    const t = document.querySelector(a.getAttribute('href'));
+                    if (t) {
+                        e.preventDefault();
+                        t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>
